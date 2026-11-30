@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حسابات الدراجات</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1f5fbf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حسابات الدراجات">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  html,body{margin:0;height:100%;background:#1f5fbf;font-family:Tahoma,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #err{display:none;color:#fff;text-align:center;padding:40px 20px}
+  #err a{color:#fff;font-weight:bold}
+</style>
+</head>
+<body>
+<!-- ======= ضع رابط تطبيقك (الذي ينتهي بـ /exec) بين علامتي التنصيص ======= -->
+<script>var APP_URL = "PASTE_YOUR_EXEC_URL_HERE";</script>
+<!-- ======================================================================== -->
+<div id="err">لم يُضبط رابط التطبيق بعد.<br>عدّل السطر APP_URL في ملف index.html</div>
+<script>
+  if (APP_URL.indexOf('/exec') < 0) {
+    document.getElementById('err').style.display = 'block';
+  } else {
+    var f = document.createElement('iframe');
+    f.src = APP_URL;
+    f.allow = 'clipboard-write';
+    document.body.appendChild(f);
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
